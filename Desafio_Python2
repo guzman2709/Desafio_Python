@@ -1,0 +1,27 @@
+nombre = input("Ingrese el nombre: ")
+
+edad = int(input("Ingrese la edad: "))
+
+genero = input("Ingrese el género (varón/mujer): ").strip().lower()
+
+celular = input("Ingrese el número de celular: ")
+
+
+
+
+
+if genero == "varón":
+
+  print("Nombre:", nombre)
+
+  print("Edad:", edad)
+
+elif genero == "mujer":
+
+  print("Nombre:", nombre)
+
+  print("Celular:", celular)
+
+else:
+
+  print("Género no reconocido. Ingrese 'varón' o 'mujer'.")

@@ -1,0 +1,95 @@
+empresa = "Clear store"
+
+precios = {
+
+  "Churrasco": 1500,
+
+  "Completo": 1000,
+
+  "Vegetariano": 2000,
+
+  "Barros Luco": 3000,
+
+}
+
+
+
+print ("=================================")
+
+print (f"  Bienvenido a {empresa}")
+
+print ("=================================")
+
+print ("Menu de Sandwiches")
+
+for sandwich, precio in precios.items():
+
+  print (f"{sandwich}: ${precio}")
+
+print ("=================================")
+
+
+
+cant_churrasco = int(input("¿Cuantos churrascos desea?"))
+
+cant_completo = int(input("¿Cuantos completos desea?"))
+
+cant_vegetariano = int(input("¿Cuantos vegetarianos desea?"))
+
+cant_barros_luco = int(input("¿Cuantos Barros Luco desea?"))
+
+
+
+subtotal = (cant_churrasco * precios ["Churrasco"] + 
+
+      cant_completo * precios ["Completo"] +
+
+      cant_vegetariano * precios ["Vegetariano"] +
+
+      cant_barros_luco * precios ["Barros Luco"])
+
+
+
+print ("==================================")
+
+print ("Detalles de la compra:")
+
+print (f"Churrasco x {cant_churrasco}: ${cant_churrasco * precios['Churrasco']}")
+
+print (f"Completo x {cant_completo}: ${cant_completo * precios['Completo']}")
+
+print (f"Vegetariano x {cant_vegetariano}: ${cant_vegetariano * precios['Vegetariano']}")
+
+print (f"Barros Luco x {cant_barros_luco}: ${cant_barros_luco * precios['Barros Luco']}")
+
+print (f"Subtotal: ${subtotal}")
+
+
+
+tiene_descuento = input ("¿Tiene codigo de descuento? (s/n): ")
+
+
+
+if tiene_descuento.lower() == "s": 
+
+  descuento = subtotal * 0.10
+
+else: 
+
+  descuento = 0
+
+
+
+total_final = subtotal - descuento
+
+
+
+print ("==================================")
+
+print (f"Descuento: ${descuento}")
+
+print (f"TOTAL A PAGAR: ${total_final}")
+
+print ("==================================")
+
+print (f"Gracias por comprar en {empresa}!")
