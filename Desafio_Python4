@@ -1,0 +1,48 @@
+print("------------------------")
+print("    CLEAR STORE    ")
+print("------------------------")
+
+precios = {
+    "Mascarillas clínicas": 1000,
+    "Guantes clínicos": 1000,
+    "Delantal clínico": 2000,
+    "Amonio Cuaternario": 3000
+}
+
+print("\nLISTADO DE PRECIOS")
+for articulo, precio in precios.items():
+    print(f"- {articulo}: ${precio}")
+
+# Solicitar cantidades
+print("\nIngrese la cantidad de cada artículo:")
+Mascarillas = int(input("Mascarillas clínicas: "))
+Guantes = int(input("Guantes clínicos: "))
+Delantal = int(input("Delantal clínico: "))
+Amonio = int(input("Amonio Cuaternario: "))
+
+# Calcular subtotal
+subtotal = (Mascarillas * precios["Mascarillas clínicas"] +
+            Guantes * precios["Guantes clínicos"] +
+            Delantal * precios["Delantal clínico"] +
+            Amonio * precios["Amonio Cuaternario"])
+
+#Total Compra
+print(f"\nSubtotal: ${subtotal}")
+
+# Descuento
+descuento = 0
+tiene_descuento = input("¿Tiene código de descuento? (s/n): ").lower()
+
+if tiene_descuento == "s":
+    descuento = float(input("Ingrese el porcentaje de descuento (%): "))
+    subtotal = subtotal - (subtotal * (descuento / 100))
+    print(f"Subtotal con descuento: ${subtotal:.0f}")
+
+# IVA
+iva = subtotal * 0.19
+total = subtotal + iva
+
+print(f"IVA (19%): ${iva:.0f}")
+print(f"\nTOTAL A PAGAR: ${total:.0f}")
+
+print("\nGracias por su compra. ¡Vuelva pronto!")
